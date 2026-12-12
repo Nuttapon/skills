@@ -1,0 +1,22 @@
+name: Test skills and refresh the site
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "test.sh", ".github/workflows/skills.yml"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sh test.sh
+      - name: Request a site build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error --output /dev/null --request POST "$HOOK"
