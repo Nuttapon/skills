@@ -33,4 +33,4 @@ If you move the project, the key changes.
 The files stay on your machine. Your agent reads their contents when you recall a topic.
 Remove secrets before you save. The filter can miss sensitive text.
 
-[Thai examples](https://me.archvibe.dev/skills) · [MIT license](LICENSE)
+[Examples and guides](https://me.archvibe.dev/skills) · [MIT license](LICENSE)
